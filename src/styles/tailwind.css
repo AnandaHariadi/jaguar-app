@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  /* Green Gradient Islamic Palette */
+  --color-primary: #047857; /* Deep Emerald */
+  --color-secondary: #10B981; /* Bright Emerald */
+  --color-accent: #FFB300; /* Gold accent */
+  --color-utility: #F4F4F4; /* Light utility gray */
+  --color-deep: #1A1A1A; /* Deep Charcoal for text */
+  --color-dark-blue: #064E3B; /* Very Dark Emerald (kept var name for compatibility) */
+  
+  --font-sans: "Roboto", sans-serif;
+  --font-serif: "Montserrat", sans-serif;
+  --font-arabic: "Amiri", serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-white text-deep antialiased;
+  }
+}
+
+@layer components {
+  h1, h2, h3, h4, .font-heading {
+    @apply font-serif font-extrabold tracking-tight;
+  }
+
+  /* Pertamina Style Button */
+  .btn-pertamina {
+    @apply px-8 py-3 bg-primary text-white font-serif font-bold uppercase text-[12px] tracking-widest hover:bg-secondary transition-colors duration-300 rounded-sm;
+  }
+
+  .btn-outline-pertamina {
+    @apply px-8 py-3 bg-transparent border-2 border-primary text-primary font-serif font-bold uppercase text-[12px] tracking-widest hover:bg-primary hover:text-white transition-colors duration-300 rounded-sm;
+  }
+
+  /* Footer Style */
+  .footer-pertamina {
+    @apply bg-[#2A2A2A] text-white py-20 px-10;
+  }
+
+  /* Waving Animation for Mascot */
+  @keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(15deg); }
+  }
+  .animate-wave {
+    animation: wave 2s ease-in-out infinite;
+    transform-origin: bottom right;
+  }
+}
+
+@layer utilities {
+  .container-custom {
+    @apply max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
